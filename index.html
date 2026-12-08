@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharma Electric &amp; HVAC — Portfolio | Power · Comfort · Trust</title>
+<meta name="description" content="Sharma Electric &amp; HVAC portfolio — electrical and HVAC work for Central Florida builders: residential rough-ins, underground &amp; TUG, HVAC rough-in, and commercial tenant build-outs.">
+<link rel="icon" href="assets/brand/logo-color.svg" type="image/svg+xml">
+<style>
+  :root{
+    --navy:#264387; --navy-deep:#152a56; --navy-ink:#0f1f42;
+    --gold:#F0A846; --gold-deep:#d98f27;
+    --ink:#1d2534; --muted:#5a6577; --paper:#f6f7f9; --line:#e2e6ee;
+    --card:#ffffff; --radius:18px;
+    --shadow:0 10px 30px rgba(21,42,86,.10), 0 2px 6px rgba(21,42,86,.06);
+    --shadow-lg:0 24px 60px rgba(21,42,86,.18), 0 4px 12px rgba(21,42,86,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px; line-height:1.55; color:var(--ink); background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    background:rgba(21,42,86,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(240,168,70,.35);
+  }
+  .bar{display:flex;align-items:center;gap:20px;min-height:74px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:0 0 auto}
+  .brand img{height:46px;width:auto}
+  .brand .bname{display:none}
+  nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  nav a{
+    color:#eaf0ff;text-decoration:none;font-weight:600;font-size:17px;
+    padding:12px 14px;border-radius:10px;min-height:48px;display:inline-flex;align-items:center;
+  }
+  nav a:hover{background:rgba(255,255,255,.10)}
+  .callbtn{
+    margin-left:10px;background:var(--gold);color:var(--navy-ink)!important;
+    font-weight:800;border-radius:12px;padding:12px 18px;min-height:48px;
+    box-shadow:0 6px 16px rgba(240,168,70,.35);
+  }
+  .callbtn:hover{background:var(--gold-deep)}
+  @media (max-width:760px){
+    nav a:not(.callbtn){display:none}
+    .brand img{height:38px}
+    .bar{min-height:64px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:94vh;display:flex;align-items:flex-end;
+    color:#fff;overflow:hidden;background:var(--navy-ink);
+  }
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(15,31,66,.42) 0%,rgba(15,31,66,.10) 34%,rgba(15,31,66,.66) 72%,rgba(15,31,66,.94) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;padding-top:150px;padding-bottom:64px;width:100%}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;
+    font-size:14px;text-transform:uppercase;color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:38px;height:3px;background:var(--gold);border-radius:2px}
+  .hero h1{
+    font-size:clamp(46px,8.5vw,96px);line-height:.98;font-weight:900;letter-spacing:-.015em;
+    margin:16px 0 18px;text-wrap:balance;
+  }
+  .hero h1 .gold{color:var(--gold)}
+  .hero p.lede{font-size:clamp(19px,2.6vw,24px);max-width:720px;color:#e8eeff;font-weight:500}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 26px;
+    border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;border:2px solid transparent;
+  }
+  .btn.gold{background:var(--gold);color:var(--navy-ink)}
+  .btn.gold:hover{background:var(--gold-deep)}
+  .btn.ghost{border-color:rgba(255,255,255,.65);color:#fff;background:rgba(15,31,66,.25)}
+  .btn.ghost:hover{border-color:#fff;background:rgba(15,31,66,.45)}
+
+  /* ---------- trust strip ---------- */
+  .trust{background:var(--navy);color:#fff}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .trust div{padding:26px 20px;border-left:1px solid rgba(255,255,255,.14)}
+  .trust div:first-child{border-left:none}
+  .trust b{display:block;font-size:26px;font-weight:900;color:var(--gold);line-height:1.1}
+  .trust span{font-size:16px;color:#cfdaf5;font-weight:600}
+  @media (max-width:860px){.trust .wrap{grid-template-columns:1fr 1fr}.trust div{border-top:1px solid rgba(255,255,255,.14)}}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0 10px}
+  .sec-head{margin-bottom:34px;max-width:820px}
+  .sec-head .kicker{
+    font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:14px;color:var(--gold-deep);
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-head .kicker::after{content:"";flex:0 0 44px;height:3px;background:var(--gold);border-radius:2px}
+  .sec-head h2{font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.01em;line-height:1.08;margin:10px 0 10px;color:var(--navy-ink)}
+  .sec-head p{color:var(--muted);font-size:19px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media (max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:#dfe5ef}
+  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .ph img{transform:scale(1.055)}
+  .card .body{padding:20px 22px 22px}
+  .card h3{font-size:21px;font-weight:800;line-height:1.25;color:var(--navy-ink)}
+  .card .addr{color:var(--muted);font-size:17px;font-weight:600;margin-top:4px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .chip{
+    font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;background:#eef2fb;color:var(--navy);
+  }
+  .chip.trade{background:var(--navy);color:#fff}
+  .chip.hvac{background:var(--gold);color:var(--navy-ink)}
+
+  /* ---------- services ---------- */
+  .services{background:linear-gradient(180deg,var(--navy-deep),var(--navy-ink));color:#fff;margin-top:84px;padding-bottom:84px}
+  .services .sec-head h2{color:#fff}
+  .services .sec-head p{color:#c6d3f2}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media (max-width:900px){.svc-grid{grid-template-columns:1fr}}
+  .svc{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:30px 28px;
+  }
+  .svc .ic{
+    width:60px;height:60px;border-radius:16px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+  .svc .ic svg{width:32px;height:32px;fill:var(--navy-ink)}
+  .svc h3{font-size:25px;font-weight:900;margin-bottom:10px}
+  .svc p{color:#cfdaf5;font-size:18px}
+  .svc ul{list-style:none;margin-top:14px}
+  .svc li{padding:7px 0 7px 26px;position:relative;color:#e8eeff;font-weight:600;font-size:17px;border-top:1px solid rgba(255,255,255,.10)}
+  .svc li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+
+  /* ---------- builders ---------- */
+  .builders-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){.builders-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.builders-grid{grid-template-columns:1fr}}
+  .builder{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;
+    display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);
+    font-weight:900;font-size:20px;color:var(--navy-ink);line-height:1.2;
+  }
+  .builder::before{content:"";flex:0 0 12px;width:12px;height:12px;border-radius:3px;background:var(--gold)}
+  .builder small{display:block;font-weight:600;font-size:15px;color:var(--muted);margin-top:3px}
+
+  /* ---------- contact / footer ---------- */
+  .ctaband{margin-top:84px;background:var(--gold);color:var(--navy-ink)}
+  .ctaband .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding-top:44px;padding-bottom:44px}
+  .ctaband h2{font-size:clamp(28px,4.5vw,40px);font-weight:900;line-height:1.1;flex:1 1 420px}
+  .ctaband .btn.navy{background:var(--navy-ink);color:#fff}
+  .ctaband .btn.navy:hover{background:var(--navy)}
+  .ctaband .btn.line{border-color:var(--navy-ink);color:var(--navy-ink);background:transparent}
+  footer{background:var(--navy-ink);color:#cfdaf5;padding:58px 0 40px}
+  footer .cols{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;justify-content:space-between}
+  footer img{height:52px;width:auto}
+  footer .tag{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:14px;text-transform:uppercase;margin-top:14px}
+  footer a{color:#fff;font-weight:700;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .contact div{margin-bottom:10px;font-size:19px}
+  footer .fine{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:20px;font-size:15px;color:#93a5cc}
+
+  /* ---------- reveal + lightbox ---------- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .lb{
+    position:fixed;inset:0;z-index:100;background:rgba(10,20,44,.94);
+    display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px;
+  }
+  .lb.open{display:flex}
+  .lb img{max-width:min(1100px,100%);max-height:76vh;border-radius:14px;box-shadow:var(--shadow-lg)}
+  .lb .cap{color:#fff;margin-top:18px;text-align:center;max-width:760px}
+  .lb .cap b{font-size:21px;display:block}
+  .lb .cap span{color:#c6d3f2;font-size:17px}
+  .lb button{
+    position:absolute;top:16px;right:16px;width:52px;height:52px;border-radius:50%;
+    border:none;background:var(--gold);color:var(--navy-ink);font-size:26px;font-weight:900;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Sharma Electric &amp; HVAC — home">
+      <img src="assets/brand/logo-white.svg" alt="Sharma Electric &amp; HVAC">
+    </a>
+    <nav>
+      <a href="#work">Our Work</a>
+      <a href="#services">Services</a>
+      <a href="#builders">Builders</a>
+      <a href="#contact">Contact</a>
+      <a class="callbtn" href="tel:+14078819076">(407) 881-9076</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <img class="bg" src="assets/photos/hero.jpg" alt="Sharma Electric &amp; HVAC ductwork and framing on a new Central Florida home">
+  <div class="wrap">
+    <span class="eyebrow">Sharma Electric &amp; HVAC · Central Florida</span>
+    <h1>Power. <span class="gold">Comfort.</span> Trust.</h1>
+    <p class="lede">The electrical and HVAC crews behind some of Central Florida&rsquo;s finest new homes and build-outs — rough-ins, underground, ductwork and trim, done right and photo-documented on every job.</p>
+    <div class="cta">
+      <a class="btn gold" href="#work">See our work</a>
+      <a class="btn ghost" href="#contact">Start a project</a>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="wrap">
+    <div><b>2 Trades</b><span>Electrical + HVAC, one accountable team</span></div>
+    <div><b>12 Counties</b><span>Serving greater Central Florida</span></div>
+    <div><b>Daily Photos</b><span>Every stage documented for our builders</span></div>
+    <div><b>Ground to Trim</b><span>Underground, rough-in, set &amp; start-up</span></div>
+  </div>
+</div>
+
+<main id="work">
+
+  <!-- ============ RESIDENTIAL ROUGH-INS ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">Residential</div>
+        <h2>Rough-Ins, Panels &amp; Lighting</h2>
+        <p>Clean, labeled, inspection-ready electrical work — from the first home run to the last recessed light.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv" data-full="assets/photos/rough-14065-panel.jpg" data-title="Panel home runs — labeled &amp; neat" data-sub="14065 SW 48th Ave, Ocala · EXJ Root for Infinity Homes · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-14065-panel.jpg" alt="Electrical panel home runs neatly run and labeled"></div>
+          <div class="body">
+            <h3>Panel home runs — labeled &amp; neat</h3>
+            <div class="addr">14065 SW 48th Ave · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Infinity Homes</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/rough-3131-panel.jpg" data-title="Panel mounting &amp; labeled home runs" data-sub="3131 W Eunice Dr, Dunnellon · Z Brothers · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-3131-panel.jpg" alt="Panel mounting with labeled home runs in a block wall chase"></div>
+          <div class="body">
+            <h3>Panel mounting &amp; labeled home runs</h3>
+            <div class="addr">3131 W Eunice Dr · Dunnellon, FL</div>
+            <div class="meta"><span class="chip">Z Brothers</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/rough-14065-ceiling.jpg" data-title="Ceiling boxes &amp; device rough-in" data-sub="14065 SW 48th Ave, Ocala · EXJ Root for Infinity Homes · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-14065-ceiling.jpg" alt="Ceiling boxes and device rough-in in framed ceilings"></div>
+          <div class="body">
+            <h3>Ceiling boxes &amp; device rough-in</h3>
+            <div class="addr">14065 SW 48th Ave · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Infinity Homes</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/rough-3262-switch.jpg" data-title="Switch boxes — neat throughout the home" data-sub="3262 W Eunice Dr, Dunnellon · Z Brothers · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-3262-switch.jpg" alt="Framed rooms with neat switch box rough-in"></div>
+          <div class="body">
+            <h3>Switch boxes — neat throughout</h3>
+            <div class="addr">3262 W Eunice Dr · Dunnellon, FL</div>
+            <div class="meta"><span class="chip">Z Brothers</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/rough-glaze-sconce.jpg" data-title="Sconce switch box — custom rework" data-sub="132 Balmy Coast Rd, Groveland · NOK Construction · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-glaze-sconce.jpg" alt="Sconce switch box wiring during a custom rework"></div>
+          <div class="body">
+            <h3>Sconce switch box — custom rework</h3>
+            <div class="addr">132 Balmy Coast Rd · Groveland, FL</div>
+            <div class="meta"><span class="chip">NOK Construction</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/rough-blandford-lights.jpg" data-title="Recessed lighting — finished room" data-sub="9700 Blandford Rd, Orlando · MRCELA Custom Homes · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/rough-blandford-lights.jpg" alt="Finished room with recessed lighting installed by Sharma Electric &amp; HVAC"></div>
+          <div class="body">
+            <h3>Recessed lighting — finished room</h3>
+            <div class="addr">9700 Blandford Rd · Orlando, FL</div>
+            <div class="meta"><span class="chip">MRCELA Custom Homes</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNDERGROUND / TUG ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">Underground</div>
+        <h2>Underground &amp; TUG</h2>
+        <p>Conduit in the ground and meter-mains set before the slab and framing fly — the foundation every rough-in stands on.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv" data-full="assets/photos/ug-6188-trench.jpg" data-title="Underground trench run — marked &amp; ready" data-sub="6188 SW 174th Place, Ocala · EXJ Root for Morgan Weston Development · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-6188-trench.jpg" alt="Underground electrical trench run with conduit and markers"></div>
+          <div class="body">
+            <h3>Trench run — marked &amp; ready</h3>
+            <div class="addr">6188 SW 174th Place · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ug-fisher-trench.jpg" data-title="Conduit in trench — slab prep" data-sub="178 Fisher Loop, Ocklawaha · BR Ross Construction Group · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-fisher-trench.jpg" alt="Electrical conduit laid in an open trench during slab prep"></div>
+          <div class="body">
+            <h3>Conduit in trench — slab prep</h3>
+            <div class="addr">178 Fisher Loop · Ocklawaha, FL</div>
+            <div class="meta"><span class="chip">BR Ross</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ug-2670.jpg" data-title="Underground conduit run" data-sub="2670 SW 177 Place Rd, Ocala · EXJ Root for Morgan Weston Development · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-2670.jpg" alt="Underground conduit run in a prepared trench"></div>
+          <div class="body">
+            <h3>Underground conduit run</h3>
+            <div class="addr">2670 SW 177 Place Rd · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ug-15133.jpg" data-title="Underground runs — staked &amp; taped" data-sub="15133 SW 27th Ct, Ocala · EXJ Root for Morgan Weston Development · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-15133.jpg" alt="Parallel underground conduit runs staked out in the trench"></div>
+          <div class="body">
+            <h3>Underground runs — staked &amp; taped</h3>
+            <div class="addr">15133 SW 27th Ct · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ug-16321-tug.jpg" data-title="Meter-main set — TUG complete" data-sub="16321 SW 26th Terrace Rd, Ocala · EXJ Root for Morgan Weston Development · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-16321-tug.jpg" alt="Meter-main combination set on block wall with service conduit"></div>
+          <div class="body">
+            <h3>Meter-main set — TUG complete</h3>
+            <div class="addr">16321 SW 26th Terrace Rd · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ug-17385-tug.jpg" data-title="Meter-main set — TUG complete" data-sub="17385 SW 25th Cir, Ocala · EXJ Root for Infinity Homes · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ug-17385-tug.jpg" alt="Meter-main set and wired on a block wall"></div>
+          <div class="body">
+            <h3>Meter-main set — TUG complete</h3>
+            <div class="addr">17385 SW 25th Cir · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Infinity Homes</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HVAC ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">HVAC</div>
+        <h2>HVAC Rough-In &amp; Ductwork</h2>
+        <p>Full mechanical rough-ins — trunk lines, duct runs, air handlers and line sets — sized from the Manual J and installed clean.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv" data-full="assets/photos/hvac-14065-ducts.jpg" data-title="Duct runs through the trusses" data-sub="14065 SW 48th Ave, Ocala · EXJ Root for Infinity Homes · HVAC">
+          <div class="ph"><img loading="lazy" src="assets/photos/hvac-14065-ducts.jpg" alt="HVAC duct runs installed through roof trusses"></div>
+          <div class="body">
+            <h3>Duct runs through the trusses</h3>
+            <div class="addr">14065 SW 48th Ave · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Infinity Homes</span><span class="chip hvac">HVAC</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/hvac-16321-handler.jpg" data-title="Air handler &amp; duct rough-in" data-sub="16321 SW 26th Terrace Rd, Ocala · EXJ Root for Morgan Weston Development · HVAC">
+          <div class="ph"><img loading="lazy" src="assets/photos/hvac-16321-handler.jpg" alt="Air handler platform and insulated duct rough-in"></div>
+          <div class="body">
+            <h3>Air handler &amp; duct rough-in</h3>
+            <div class="addr">16321 SW 26th Terrace Rd · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip hvac">HVAC</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/hvac-16321-trunk.jpg" data-title="Trunk line — full-length run" data-sub="16321 SW 26th Terrace Rd, Ocala · EXJ Root for Morgan Weston Development · HVAC">
+          <div class="ph"><img loading="lazy" src="assets/photos/hvac-16321-trunk.jpg" alt="Insulated HVAC trunk line running the length of the home"></div>
+          <div class="body">
+            <h3>Trunk line — full-length run</h3>
+            <div class="addr">16321 SW 26th Terrace Rd · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip hvac">HVAC</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/hvac-212-ducts.jpg" data-title="Flex duct rough-in" data-sub="212 Marion Oaks Golf Rd, Ocala · EXJ Root for Morgan Weston Development · HVAC">
+          <div class="ph"><img loading="lazy" src="assets/photos/hvac-212-ducts.jpg" alt="Flex duct rough-in strapped through wood framing"></div>
+          <div class="body">
+            <h3>Flex duct rough-in</h3>
+            <div class="addr">212 Marion Oaks Golf Rd · Ocala, FL</div>
+            <div class="meta"><span class="chip">EXJ Root</span><span class="chip">Morgan Weston</span><span class="chip hvac">HVAC</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMERCIAL TI ============ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">Commercial</div>
+        <h2>Commercial Tenant Build-Outs</h2>
+        <p>Retail and restaurant tenant improvements — MC cable, steel stud work and device relocations on a GC&rsquo;s schedule.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv" data-full="assets/photos/ti-tifa-outlet.jpg" data-title="Relocated outlet — steel stud rough-in" data-sub="11567 Regency Village Dr, Ste C14, Orlando · TIFA Chocolate &amp; Gelato · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ti-tifa-outlet.jpg" alt="Relocated electrical outlet in steel stud framing at a retail build-out"></div>
+          <div class="body">
+            <h3>Relocated outlet — steel stud rough-in</h3>
+            <div class="addr">11567 Regency Village Dr, Ste C14 · Orlando, FL</div>
+            <div class="meta"><span class="chip">TIFA Chocolate &amp; Gelato</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+        <article class="card rv" data-full="assets/photos/ti-tifa-box.jpg" data-title="Device box &amp; MC cable — in-wall rough" data-sub="11567 Regency Village Dr, Ste C14, Orlando · TIFA Chocolate &amp; Gelato · Electrical">
+          <div class="ph"><img loading="lazy" src="assets/photos/ti-tifa-box.jpg" alt="Device box and MC cable roughed in a commercial tenant wall"></div>
+          <div class="body">
+            <h3>Device box &amp; MC cable — in-wall rough</h3>
+            <div class="addr">11567 Regency Village Dr, Ste C14 · Orlando, FL</div>
+            <div class="meta"><span class="chip">TIFA Chocolate &amp; Gelato</span><span class="chip trade">Electrical</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">What we do</div>
+        <h2>Services</h2>
+        <p>One contractor for both trades — so the electrical and mechanical schedules never fight each other.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc rv">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+          <h3>Electrical</h3>
+          <p>New-construction and commercial electrical, from the underground up.</p>
+          <ul>
+            <li>Underground &amp; TUG / meter-main sets</li>
+            <li>Rough-in, trim &amp; panel work</li>
+            <li>Lighting, devices &amp; smart switching</li>
+            <li>Commercial tenant build-outs</li>
+          </ul>
+        </div>
+        <div class="svc rv">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5A3.5 3.5 0 1 1 12 15.5 3.5 3.5 0 0 1 12 8.5zm7.7-5.2 1 2.1-4.4 2a7.6 7.6 0 0 1 .8 1.6l4.7-.6.5 2.3-4.7 1a7.7 7.7 0 0 1-1.3 1.2l2.6 4-1.8 1.5-2.8-3.9a7.6 7.6 0 0 1-1.8.3v4.9h-2.4v-4.9a7.6 7.6 0 0 1-1.7-.3l-2.8 3.9-1.9-1.5 2.6-4A7.7 7.7 0 0 1 4.9 13l-4.7-1 .5-2.3 4.7.6a7.6 7.6 0 0 1 .8-1.6l-4.4-2 1-2.1 4.5 1.8A7.6 7.6 0 0 1 9.3 5.2L7.4 1.6 9.6.5l2 4.1a7.6 7.6 0 0 1 1.9 0l2-4.1 2.2 1.1-1.9 3.6a7.6 7.6 0 0 1 1.5 1.3l4.4-1.8z" transform="scale(0.92) translate(1,1)"/></svg></div>
+          <h3>HVAC</h3>
+          <p>Heating and cooling systems installed to the Manual J — never guessed.</p>
+          <ul>
+            <li>Full duct design &amp; rough-in</li>
+            <li>Equipment set, line sets &amp; condensate</li>
+            <li>Start-up &amp; commissioning</li>
+            <li>Change-outs &amp; replacements</li>
+          </ul>
+        </div>
+        <div class="svc rv">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3a6.5 6.5 0 0 1-8.6 6.1L7 18.5A2.1 2.1 0 0 1 4 15.5l6.1-6.1a6.5 6.5 0 0 1 8.4-8.6l-3 3 1.4 3.4 3.4 1.4 3-3c.3.9.5 1.8.5 2.7zM3 21l2.5-2.5L7 20 5 22l-2-1z" transform="scale(0.95)"/></svg></div>
+          <h3>Service Work</h3>
+          <p>Responsive service for builders, property managers and homeowners.</p>
+          <ul>
+            <li>Troubleshooting &amp; repairs</li>
+            <li>Change orders &amp; punch items</li>
+            <li>Warranty support</li>
+            <li>Same-week scheduling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILDERS ============ -->
+  <section id="builders">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">Relationships</div>
+        <h2>Builders We Work With</h2>
+        <p>Production builders, custom home builders and GCs who trust Sharma Electric &amp; HVAC on their jobs — again and again.</p>
+      </div>
+      <div class="builders-grid">
+        <div class="builder rv"><div>EXJ Root<small>Production home builder · Ocala</small></div></div>
+        <div class="builder rv"><div>Morgan Weston Development<small>Home builder · Marion County</small></div></div>
+        <div class="builder rv"><div>Infinity Homes<small>Home builder · Marion County</small></div></div>
+        <div class="builder rv"><div>NOK Construction<small>Custom homes · Orlando</small></div></div>
+        <div class="builder rv"><div>Z Brothers Construction<small>Custom homes · Dunnellon</small></div></div>
+        <div class="builder rv"><div>BR Ross Construction Group<small>Custom homes · Ocklawaha</small></div></div>
+        <div class="builder rv"><div>DNR Contracting<small>Custom homes · Tampa</small></div></div>
+        <div class="builder rv"><div>Logan Construction Group<small>Custom homes · Bella Collina</small></div></div>
+        <div class="builder rv"><div>MRCELA Custom Homes<small>Custom homes · Orlando</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <div class="ctaband" id="contact">
+    <div class="wrap">
+      <h2>Building in Central Florida?<br>Put both trades on one call.</h2>
+      <a class="btn navy" href="tel:+14078819076">Call (407) 881-9076</a>
+      <a class="btn line" href="mailto:office@sharmaelectric.com">office@sharmaelectric.com</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img src="assets/brand/logo-white.svg" alt="Sharma Electric &amp; HVAC">
+        <div class="tag">Power – Comfort – Trust</div>
+      </div>
+      <div class="contact">
+        <div><a href="tel:+14078819076">(407) 881-9076</a></div>
+        <div><a href="mailto:office@sharmaelectric.com">office@sharmaelectric.com</a></div>
+        <div>Serving greater Central Florida</div>
+      </div>
+    </div>
+    <div class="fine">© 2026 Sharma Electric &amp; HVAC. All project photography is our own work, documented on the job.</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="lbClose" aria-label="Close photo viewer">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="cap"><b id="lbTitle"></b><span id="lbSub"></span></div>
+</div>
+
+<script>
+  // Scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // Lightbox
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbTitle = document.getElementById('lbTitle'), lbSub = document.getElementById('lbSub');
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('click', function(){
+      lbImg.src = card.getAttribute('data-full');
+      lbImg.alt = card.querySelector('h3').textContent;
+      lbTitle.innerHTML = card.getAttribute('data-title');
+      lbSub.innerHTML = card.getAttribute('data-sub');
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
